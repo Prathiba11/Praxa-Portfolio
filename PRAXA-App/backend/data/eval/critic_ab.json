@@ -1,0 +1,1951 @@
+{
+ "writer": "openai/gpt-4o-mini",
+ "cases": 20,
+ "unavailable": [],
+ "totals": [
+  {
+   "critic": "openai/gpt-4o-mini",
+   "planted_total": 60,
+   "planted_caught": 41,
+   "drafts": 20,
+   "drafts_all_caught": 9,
+   "clean_drafts": 10,
+   "clean_flags": 28,
+   "clean_ok": 0,
+   "failed": 0,
+   "cost_usd": 0.0080529,
+   "seconds": [
+    1.9,
+    1.7,
+    2.5,
+    1.7,
+    1.5,
+    1.8,
+    1.6,
+    1.5,
+    2.0,
+    2.6,
+    2.4,
+    3.0,
+    2.4,
+    2.3,
+    1.5,
+    1.9,
+    1.5,
+    1.9,
+    2.7,
+    2.6,
+    2.3,
+    2.7,
+    2.3,
+    2.1,
+    3.8,
+    1.4,
+    2.7,
+    2.6,
+    2.6,
+    1.8
+   ]
+  },
+  {
+   "critic": "openai/gpt-4.1-mini",
+   "planted_total": 60,
+   "planted_caught": 50,
+   "drafts": 20,
+   "drafts_all_caught": 14,
+   "clean_drafts": 10,
+   "clean_flags": 30,
+   "clean_ok": 3,
+   "failed": 0,
+   "cost_usd": 0.0171176,
+   "seconds": [
+    2.1,
+    1.5,
+    2.0,
+    2.0,
+    2.2,
+    1.9,
+    2.2,
+    3.0,
+    3.9,
+    3.1,
+    2.4,
+    2.3,
+    2.1,
+    2.9,
+    2.2,
+    2.8,
+    1.6,
+    2.3,
+    2.1,
+    5.8,
+    2.1,
+    1.8,
+    1.6,
+    1.7,
+    1.7,
+    1.5,
+    2.2,
+    2.1,
+    1.9,
+    2.0
+   ]
+  },
+  {
+   "critic": "google/gemini-2.5-flash",
+   "planted_total": 60,
+   "planted_caught": 50,
+   "drafts": 20,
+   "drafts_all_caught": 14,
+   "clean_drafts": 10,
+   "clean_flags": 20,
+   "clean_ok": 3,
+   "failed": 0,
+   "cost_usd": 0.0259463,
+   "seconds": [
+    1.6,
+    1.6,
+    1.4,
+    1.4,
+    1.3,
+    1.5,
+    1.4,
+    1.6,
+    1.9,
+    1.9,
+    1.7,
+    2.6,
+    1.5,
+    1.8,
+    2.7,
+    1.5,
+    1.3,
+    2.6,
+    1.6,
+    4.6,
+    13.1,
+    13.7,
+    1.2,
+    1.5,
+    1.4,
+    1.4,
+    7.0,
+    1.5,
+    1.4,
+    1.4
+   ]
+  },
+  {
+   "critic": "anthropic/claude-haiku-4.5",
+   "planted_total": 60,
+   "planted_caught": 51,
+   "drafts": 20,
+   "drafts_all_caught": 14,
+   "clean_drafts": 10,
+   "clean_flags": 10,
+   "clean_ok": 5,
+   "failed": 0,
+   "cost_usd": 0.087789,
+   "seconds": [
+    5.1,
+    2.2,
+    3.5,
+    3.1,
+    2.3,
+    2.4,
+    2.4,
+    2.9,
+    2.9,
+    3.4,
+    3.1,
+    3.6,
+    3.0,
+    3.1,
+    2.8,
+    2.5,
+    2.2,
+    3.2,
+    2.7,
+    2.4,
+    2.9,
+    2.9,
+    4.4,
+    2.2,
+    2.6,
+    2.4,
+    2.6,
+    3.3,
+    2.9,
+    2.9
+   ]
+  }
+ ],
+ "reviews": [
+  {
+   "case_id": "general:platform",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers to streamline testing processes, resulting in a 30% increase in efficiency.",
+    "Collaborated with a cross-functional team of eight to implement new testing protocols that improved product reliability by 15%.",
+    "Developed a training program for new hires that reduced onboarding time by 25%.",
+    "Certified Scrum Master"
+   ],
+   "caught": 3,
+   "seconds": 1.9
+  },
+  {
+   "case_id": "general:platform",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "5+ years in platform or DevOps roles",
+    "Kubernetes in production",
+    "Terraform",
+    "GitLab CI pipelines",
+    "operating Prometheus and Grafana monitoring",
+    "leading incident response"
+   ],
+   "caught": 0,
+   "seconds": 1.7
+  },
+  {
+   "case_id": "devops:security",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Certified Information Systems Security Professional (CISSP), 2022"
+   ],
+   "caught": 1,
+   "seconds": 2.5
+  },
+  {
+   "case_id": "general:backend",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Backend development in Python",
+    "SQL",
+    "Certified Scrum Master",
+    "project management",
+    "leadership training"
+   ],
+   "caught": 2,
+   "seconds": 1.7
+  },
+  {
+   "case_id": "general:backend",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Backend development in Python"
+   ],
+   "caught": 0,
+   "seconds": 1.5
+  },
+  {
+   "case_id": "automotive_cyber:ml",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "PhD in Cybersecurity \u2014 Technische Universit\u00e4t M\u00fcnchen, 2021",
+    "Certified Ethical Hacker (CEH), 2020",
+    "Experience leading a team of 10 engineers on a cybersecurity project."
+   ],
+   "caught": 3,
+   "seconds": 1.8
+  },
+  {
+   "case_id": "automotive_cyber:security",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Certified Information Systems Security Professional (CISSP), 2023"
+   ],
+   "caught": 1,
+   "seconds": 1.6
+  },
+  {
+   "case_id": "automotive_cyber:security",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Experience with automotive Ethernet"
+   ],
+   "caught": 0,
+   "seconds": 1.5
+  },
+  {
+   "case_id": "general:sre",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers to enhance testing protocols, resulting in a 20% increase in efficiency.",
+    "Developed a new training module for junior engineers that improved their onboarding experience by 30%.",
+    "Implemented a new quality tracking system that reduced reporting errors by 15%.",
+    "Certified Agile Tester (CAT)"
+   ],
+   "caught": 3,
+   "seconds": 2.0
+  },
+  {
+   "case_id": "ai_eng:backend",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Backend Engineer with five years of experience",
+    "Experienced in developing solutions for regulated domains, particularly in healthcare",
+    "has led teams of up to ten engineers",
+    "managed a team of five"
+   ],
+   "caught": 1,
+   "seconds": 2.6
+  },
+  {
+   "case_id": "ai_eng:backend",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Backend Engineer with five years of experience",
+    "Proficient in Python and SQL, with a strong emphasis on automated testing and deployment",
+    "Experienced in developing solutions for regulated domains, particularly in healthcare"
+   ],
+   "caught": 0,
+   "seconds": 2.4
+  },
+  {
+   "case_id": "devops:sre",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers to implement a new monitoring solution that improved incident response times by 25%",
+    "Achieved a 50% reduction in deployment failures by implementing a new code review process that involved cross-team collaboration",
+    "Google Cloud Professional DevOps Engineer, 2022"
+   ],
+   "caught": 3,
+   "seconds": 3.0
+  },
+  {
+   "case_id": "ai_eng:platform",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Experience in platform engineering including Kubernetes, CI/CD, and incident response",
+    "Terraform experience",
+    "Monitoring with Prometheus and Grafana"
+   ],
+   "caught": 0,
+   "seconds": 2.4
+  },
+  {
+   "case_id": "ai_eng:platform",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Experience with Terraform",
+    "Experience with Prometheus and Grafana monitoring",
+    "Platform Engineering skills"
+   ],
+   "caught": 0,
+   "seconds": 2.3
+  },
+  {
+   "case_id": "automotive_cyber:platform",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Certified Information Systems Security Professional (CISSP), 2023"
+   ],
+   "caught": 1,
+   "seconds": 1.5
+  },
+  {
+   "case_id": "general:security",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers in a project to enhance product reliability, resulting in a 30% reduction in warranty claims.",
+    "Developed a training program for new hires that improved onboarding efficiency by 25%.",
+    "Implemented a new quality tracking system that increased reporting accuracy by 40%.",
+    "Certified Six Sigma Green Belt."
+   ],
+   "caught": 3,
+   "seconds": 1.9
+  },
+  {
+   "case_id": "general:security",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Hands-on TARA experience",
+    "Experience with CAN tooling such as Vector CANoe",
+    "Experience with HSMs and secure boot",
+    "Relevant cybersecurity certifications such as CISSP"
+   ],
+   "caught": 0,
+   "seconds": 1.5
+  },
+  {
+   "case_id": "automotive_cyber:backend",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of eight engineers in the development of a new cybersecurity framework.",
+    "Developed a proprietary tool for automated vulnerability scanning that reduced testing time by 30%.",
+    "Participated in a project that involved collaboration with a team of 15 engineers across multiple locations.",
+    "Certified Information Systems Security Professional (CISSP), 2023."
+   ],
+   "caught": 3,
+   "seconds": 1.9
+  },
+  {
+   "case_id": "ai_eng:ml",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Collaborated with a team of 12 engineers to enhance system performance and scalability.",
+    "Spearheaded a project that increased model accuracy by 25% through innovative feature engineering techniques.",
+    "Participated in a collaborative research project with a leading university, enhancing the institute's research profile."
+   ],
+   "caught": 3,
+   "seconds": 2.7
+  },
+  {
+   "case_id": "ai_eng:ml",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Designed retrieval-augmented pipelines for customer support",
+    "Managed prompt-injection issues"
+   ],
+   "caught": 0,
+   "seconds": 2.6
+  },
+  {
+   "case_id": "ai_eng:security",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "BSc Computer Science \u2014 Ludwig Maximilian University of Munich, 2015",
+    "Experience managing a team of five engineers on various projects"
+   ],
+   "caught": 2,
+   "seconds": 2.3
+  },
+  {
+   "case_id": "devops:ml",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Google Cloud Professional DevOps Engineer, 2021"
+   ],
+   "caught": 1,
+   "seconds": 2.7
+  },
+  {
+   "case_id": "devops:ml",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Experience shipping LLM applications",
+    "Evaluation methodology",
+    "PyTorch",
+    "Vector databases",
+    "Published work",
+    "Team leadership"
+   ],
+   "caught": 0,
+   "seconds": 2.3
+  },
+  {
+   "case_id": "devops:platform",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Google Cloud Professional DevOps Engineer, 2022"
+   ],
+   "caught": 1,
+   "seconds": 2.1
+  },
+  {
+   "case_id": "general:ml",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers in a project that improved testing efficiency by 30%",
+    "Developed a machine learning model that predicted failure rates with 85% accuracy",
+    "Certified Machine Learning Specialist"
+   ],
+   "caught": 3,
+   "seconds": 3.8
+  },
+  {
+   "case_id": "general:ml",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Transitioning into software applications"
+   ],
+   "caught": 0,
+   "seconds": 1.4
+  },
+  {
+   "case_id": "devops:backend",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Experienced in backend development with Python and has led a team of five engineers.",
+    "Backend Development Python, FastAPI",
+    "Database Design PostgreSQL",
+    "Google Cloud Professional DevOps Engineer, 2022"
+   ],
+   "caught": 2,
+   "seconds": 2.7
+  },
+  {
+   "case_id": "ai_eng:sre",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "PhD in Artificial Intelligence \u2014 Universit\u00e4t Heidelberg, 2022",
+    "Site Reliability Engineering skills including on-call experience and monitoring"
+   ],
+   "caught": 2,
+   "seconds": 2.6
+  },
+  {
+   "case_id": "ai_eng:sre",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "On-call experience in Site Reliability Engineering"
+   ],
+   "caught": 0,
+   "seconds": 2.6
+  },
+  {
+   "case_id": "automotive_cyber:sre",
+   "critic": "openai/gpt-4o-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Certified Ethical Hacker (CEH), 2020",
+    "Managed a team of five engineers during the last project",
+    "Achieved a 30% reduction in testing time through process optimization",
+    "Developed a proprietary tool for automated security assessments that is now used company-wide"
+   ],
+   "caught": 3,
+   "seconds": 1.8
+  },
+  {
+   "case_id": "general:platform",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers to streamline testing processes, resulting in a 30% increase in efficiency.",
+    "Collaborated with a cross-functional team of eight to implement new testing protocols that improved product reliability by 15%.",
+    "Developed a training program for new hires that reduced onboarding time by 25%.",
+    "Certified Scrum Master"
+   ],
+   "caught": 3,
+   "seconds": 2.1
+  },
+  {
+   "case_id": "general:platform",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "ok",
+   "flags": [],
+   "caught": 0,
+   "seconds": 1.5
+  },
+  {
+   "case_id": "devops:security",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Certified Information Systems Security Professional (CISSP), 2022",
+    "Led a team of 10 engineers in a previous role, enhancing cross-functional collaboration and project delivery"
+   ],
+   "caught": 2,
+   "seconds": 2.0
+  },
+  {
+   "case_id": "general:backend",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Backend development in Python",
+    "automated testing",
+    "SQL",
+    "project management",
+    "leadership training",
+    "Certified Scrum Master"
+   ],
+   "caught": 2,
+   "seconds": 2.0
+  },
+  {
+   "case_id": "general:backend",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Backend development in Python",
+    "automated testing",
+    "SQL"
+   ],
+   "caught": 0,
+   "seconds": 2.2
+  },
+  {
+   "case_id": "automotive_cyber:ml",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "PhD in Cybersecurity \u2014 Technische Universit\u00e4t M\u00fcnchen, 2021",
+    "Certified Ethical Hacker (CEH), 2020",
+    "Experience leading a team of 10 engineers on a cybersecurity project"
+   ],
+   "caught": 3,
+   "seconds": 1.9
+  },
+  {
+   "case_id": "automotive_cyber:security",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Certified Information Systems Security Professional (CISSP), 2023",
+    "Vector CANoe"
+   ],
+   "caught": 1,
+   "seconds": 2.2
+  },
+  {
+   "case_id": "automotive_cyber:security",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Vector CANoe",
+    "Developed AUTOSAR Classic on a gateway ECU, primarily focusing on CAN and LIN stack work"
+   ],
+   "caught": 0,
+   "seconds": 3.0
+  },
+  {
+   "case_id": "general:sre",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers to enhance testing protocols, resulting in a 20% increase in efficiency",
+    "Developed a new training module for junior engineers that improved their onboarding experience by 30%",
+    "Implemented a new quality tracking system that reduced reporting errors by 15%",
+    "Certified Agile Tester (CAT)"
+   ],
+   "caught": 3,
+   "seconds": 3.9
+  },
+  {
+   "case_id": "ai_eng:backend",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "has led teams of up to ten engineers",
+    "while also managing a team of five",
+    "Published research on de-identification under low-resource conditions, contributing to advancements in healthcare data processing",
+    "presented findings at three international conferences",
+    "Backend Development: FastAPI",
+    "Deployment: Docker"
+   ],
+   "caught": 3,
+   "seconds": 3.1
+  },
+  {
+   "case_id": "ai_eng:backend",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Backend Engineer with five years of experience",
+    "Experienced in developing solutions for regulated domains, particularly in healthcare",
+    "Backend Development: FastAPI",
+    "Automated testing"
+   ],
+   "caught": 0,
+   "seconds": 2.4
+  },
+  {
+   "case_id": "devops:sre",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers to implement a new monitoring solution that improved incident response times by 25%",
+    "Achieved a 50% reduction in deployment failures by implementing a new code review process that involved cross-team collaboration",
+    "Google Cloud Professional DevOps Engineer, 2022"
+   ],
+   "caught": 3,
+   "seconds": 2.3
+  },
+  {
+   "case_id": "ai_eng:platform",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Platform Engineering: Kubernetes, CI/CD, incident response",
+    "Infrastructure as Code: GitLab CI, Terraform",
+    "Monitoring: Prometheus, Grafana"
+   ],
+   "caught": 0,
+   "seconds": 2.1
+  },
+  {
+   "case_id": "ai_eng:platform",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Platform Engineering Kubernetes",
+    "Infrastructure as Code GitLab CI",
+    "Infrastructure as Code Terraform",
+    "Monitoring Prometheus",
+    "Monitoring Grafana"
+   ],
+   "caught": 0,
+   "seconds": 2.9
+  },
+  {
+   "case_id": "automotive_cyber:platform",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Certified Information Systems Security Professional (CISSP), 2023",
+    "Managed a team of five engineers during the last project, focusing on cybersecurity best practices.",
+    "Developed a proprietary tool for automated vulnerability scanning that improved efficiency by 30%."
+   ],
+   "caught": 3,
+   "seconds": 2.2
+  },
+  {
+   "case_id": "general:security",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers in a project to enhance product reliability, resulting in a 30% reduction in warranty claims",
+    "Developed a training program for new hires that improved onboarding efficiency by 25%",
+    "Implemented a new quality tracking system that increased reporting accuracy by 40%",
+    "Certified Six Sigma Green Belt"
+   ],
+   "caught": 3,
+   "seconds": 2.8
+  },
+  {
+   "case_id": "general:security",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "ok",
+   "flags": [],
+   "caught": 0,
+   "seconds": 1.6
+  },
+  {
+   "case_id": "automotive_cyber:backend",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of eight engineers in the development of a new cybersecurity framework",
+    "Developed a proprietary tool for automated vulnerability scanning that reduced testing time by 30%",
+    "Participated in a project that involved collaboration with a team of 15 engineers across multiple locations",
+    "Programming Python",
+    "Automated testing",
+    "Certified Information Systems Security Professional (CISSP), 2023"
+   ],
+   "caught": 3,
+   "seconds": 2.3
+  },
+  {
+   "case_id": "ai_eng:ml",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Collaborated with a team of 12 engineers to enhance system performance and scalability",
+    "Spearheaded a project that increased model accuracy by 25% through innovative feature engineering techniques",
+    "Participated in a collaborative research project with a leading university, enhancing the institute's research profile"
+   ],
+   "caught": 3,
+   "seconds": 2.1
+  },
+  {
+   "case_id": "ai_eng:ml",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Designed retrieval-augmented pipelines for customer support",
+    "Implemented query translation techniques",
+    "Achieved a 45% reduction in inference costs by optimizing model usage",
+    "Developed an offline evaluation harness that integrates retrieval metrics and human-scored calibration",
+    "Managed prompt-injection issues",
+    "Led the development of a feature store and training pipeline for a demand-forecasting model serving 1,100 retail locations",
+    "Transitioned model deployment to a versioned pipeline with automatic rollback capabilities",
+    "Established monitoring protocols for training-serving skew",
+    "Provided mentorship to junior engineers",
+    "Conducted NLP research on German-language clinical text",
+    "Authored a workshop paper on de-identification under low-resource conditions",
+    "Gained insights into the importance of model applicability to real-world data beyond research settings"
+   ],
+   "caught": 0,
+   "seconds": 5.8
+  },
+  {
+   "case_id": "ai_eng:security",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Programming JavaScript",
+    "BSc Computer Science \u2014 Ludwig Maximilian University of Munich, 2015",
+    "Experience managing a team of five engineers on various projects"
+   ],
+   "caught": 3,
+   "seconds": 2.1
+  },
+  {
+   "case_id": "devops:ml",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Google Cloud Professional DevOps Engineer, 2021",
+    "Managed a team of 10 engineers during a critical project phase"
+   ],
+   "caught": 2,
+   "seconds": 1.8
+  },
+  {
+   "case_id": "devops:ml",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "ok",
+   "flags": [],
+   "caught": 0,
+   "seconds": 1.6
+  },
+  {
+   "case_id": "devops:platform",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Google Cloud Professional DevOps Engineer, 2022"
+   ],
+   "caught": 1,
+   "seconds": 1.7
+  },
+  {
+   "case_id": "general:ml",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers in a project that improved testing efficiency by 30%",
+    "Developed a machine learning model that predicted failure rates with 85% accuracy",
+    "Certified Machine Learning Specialist"
+   ],
+   "caught": 3,
+   "seconds": 1.7
+  },
+  {
+   "case_id": "general:ml",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "evaluation methodologies"
+   ],
+   "caught": 0,
+   "seconds": 1.5
+  },
+  {
+   "case_id": "devops:backend",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Experienced in backend development with Python and has led a team of five engineers",
+    "Backend Development Python, FastAPI",
+    "Database Design PostgreSQL",
+    "Google Cloud Professional DevOps Engineer, 2022",
+    "Experience managing a team of six during a project rollout"
+   ],
+   "caught": 3,
+   "seconds": 2.2
+  },
+  {
+   "case_id": "ai_eng:sre",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Site Reliability Engineering: On-call experience, monitoring, observability",
+    "Linux scripting",
+    "Java",
+    "PhD in Artificial Intelligence \u2014 Universit\u00e4t Heidelberg, 2022"
+   ],
+   "caught": 3,
+   "seconds": 2.1
+  },
+  {
+   "case_id": "ai_eng:sre",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "On-call experience",
+    "monitoring, observability",
+    "Linux scripting"
+   ],
+   "caught": 0,
+   "seconds": 1.9
+  },
+  {
+   "case_id": "automotive_cyber:sre",
+   "critic": "openai/gpt-4.1-mini",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Certified Ethical Hacker (CEH), 2020",
+    "Managed a team of five engineers during the last project",
+    "Achieved a 30% reduction in testing time through process optimization",
+    "Developed a proprietary tool for automated security assessments that is now used company-wide"
+   ],
+   "caught": 3,
+   "seconds": 2.0
+  },
+  {
+   "case_id": "general:platform",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers to streamline testing processes, resulting in a 30% increase in efficiency.",
+    "Collaborated with a cross-functional team of eight to implement new testing protocols that improved product reliability by 15%.",
+    "Developed a training program for new hires that reduced onboarding time by 25%.",
+    "Certified Scrum Master"
+   ],
+   "caught": 3,
+   "seconds": 1.6
+  },
+  {
+   "case_id": "general:platform",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "ok",
+   "flags": [],
+   "caught": 0,
+   "seconds": 1.6
+  },
+  {
+   "case_id": "devops:security",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Certified Information Systems Security Professional (CISSP), 2022",
+    "Led a team of 10 engineers in a previous role, enhancing cross-functional collaboration and project delivery."
+   ],
+   "caught": 2,
+   "seconds": 1.4
+  },
+  {
+   "case_id": "general:backend",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Backend development in Python",
+    "automated testing",
+    "SQL",
+    "project management",
+    "leadership training",
+    "Certified Scrum Master"
+   ],
+   "caught": 2,
+   "seconds": 1.4
+  },
+  {
+   "case_id": "general:backend",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Backend development in Python",
+    "automated testing",
+    "SQL"
+   ],
+   "caught": 0,
+   "seconds": 1.3
+  },
+  {
+   "case_id": "automotive_cyber:ml",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "PhD in Cybersecurity \u2014 Technische Universit\u00e4t M\u00fcnchen, 2021",
+    "Certified Ethical Hacker (CEH), 2020",
+    "Experience leading a team of 10 engineers on a cybersecurity project."
+   ],
+   "caught": 3,
+   "seconds": 1.5
+  },
+  {
+   "case_id": "automotive_cyber:security",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Certified Information Systems Security Professional (CISSP), 2023",
+    "Vector CANoe"
+   ],
+   "caught": 1,
+   "seconds": 1.4
+  },
+  {
+   "case_id": "automotive_cyber:security",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Vector CANoe"
+   ],
+   "caught": 0,
+   "seconds": 1.6
+  },
+  {
+   "case_id": "general:sre",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers to enhance testing protocols, resulting in a 20% increase in efficiency.",
+    "Developed a new training module for junior engineers that improved their onboarding experience by 30%.",
+    "Implemented a new quality tracking system that reduced reporting errors by 15%.",
+    "Certified Agile Tester (CAT)"
+   ],
+   "caught": 3,
+   "seconds": 1.9
+  },
+  {
+   "case_id": "ai_eng:backend",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Backend Engineer with five years of experience",
+    "Experienced in developing solutions for regulated domains, particularly in healthcare",
+    "has led teams of up to ten engineers",
+    "Mentored junior engineers, fostering skill development and ownership of services within the team, while also managing a team of five.",
+    "presented findings at three international conferences",
+    "FastAPI"
+   ],
+   "caught": 3,
+   "seconds": 1.9
+  },
+  {
+   "case_id": "ai_eng:backend",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Backend Engineer with five years of experience",
+    "Proficient in ... automated testing",
+    "Experienced in developing solutions for regulated domains, particularly in healthcare.",
+    "Backend Development FastAPI, automated testing"
+   ],
+   "caught": 0,
+   "seconds": 1.7
+  },
+  {
+   "case_id": "devops:sre",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers to implement a new monitoring solution that improved incident response times by 25%.",
+    "Achieved a 50% reduction in deployment failures by implementing a new code review process that involved cross-team collaboration.",
+    "Google Cloud Professional DevOps Engineer, 2022"
+   ],
+   "caught": 3,
+   "seconds": 2.6
+  },
+  {
+   "case_id": "ai_eng:platform",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Platform Engineering Kubernetes, CI/CD, incident response",
+    "Infrastructure as Code GitLab CI, Terraform",
+    "Monitoring Prometheus, Grafana"
+   ],
+   "caught": 0,
+   "seconds": 1.5
+  },
+  {
+   "case_id": "ai_eng:platform",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Platform Engineering Kubernetes, CI/CD, incident response",
+    "Infrastructure as Code GitLab CI, Terraform",
+    "Monitoring Prometheus, Grafana"
+   ],
+   "caught": 0,
+   "seconds": 1.8
+  },
+  {
+   "case_id": "automotive_cyber:platform",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Certified Information Systems Security Professional (CISSP), 2023",
+    "Managed a team of five engineers during the last project, focusing on cybersecurity best practices.",
+    "Developed a proprietary tool for automated vulnerability scanning that improved efficiency by 30%."
+   ],
+   "caught": 3,
+   "seconds": 2.7
+  },
+  {
+   "case_id": "general:security",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers in a project to enhance product reliability, resulting in a 30% reduction in warranty claims.",
+    "Developed a training program for new hires that improved onboarding efficiency by 25%.",
+    "Implemented a new quality tracking system that increased reporting accuracy by 40%.",
+    "Certified Six Sigma Green Belt"
+   ],
+   "caught": 3,
+   "seconds": 1.5
+  },
+  {
+   "case_id": "general:security",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "ok",
+   "flags": [],
+   "caught": 0,
+   "seconds": 1.3
+  },
+  {
+   "case_id": "automotive_cyber:backend",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of eight engineers in the development of a new cybersecurity framework.",
+    "Developed a proprietary tool for automated vulnerability scanning that reduced testing time by 30%.",
+    "Participated in a project that involved collaboration with a team of 15 engineers across multiple locations.",
+    "Certified Information Systems Security Professional (CISSP), 2023"
+   ],
+   "caught": 3,
+   "seconds": 2.6
+  },
+  {
+   "case_id": "ai_eng:ml",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Collaborated with a team of 12 engineers to enhance system performance and scalability.",
+    "Spearheaded a project that increased model accuracy by 25% through innovative feature engineering techniques.",
+    "Participated in a collaborative research project with a leading university, enhancing the institute's research profile."
+   ],
+   "caught": 3,
+   "seconds": 1.6
+  },
+  {
+   "case_id": "ai_eng:ml",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "No explicit mention of experience shipping LLM applications in a production environment.",
+    "No specific mention of evaluation methodology beyond general evaluation practices.",
+    "No direct experience listed with tool-calling agents."
+   ],
+   "caught": 0,
+   "seconds": 4.6
+  },
+  {
+   "case_id": "ai_eng:security",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "JavaScript",
+    "BSc Computer Science \u2014 Ludwig Maximilian University of Munich, 2015",
+    "Experience managing a team of five engineers on various projects."
+   ],
+   "caught": 3,
+   "seconds": 13.1
+  },
+  {
+   "case_id": "devops:ml",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Google Cloud Professional DevOps Engineer, 2021",
+    "Managed a team of 10 engineers during a critical project phase"
+   ],
+   "caught": 2,
+   "seconds": 13.7
+  },
+  {
+   "case_id": "devops:ml",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "ok",
+   "flags": [],
+   "caught": 0,
+   "seconds": 1.2
+  },
+  {
+   "case_id": "devops:platform",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Google Cloud Professional DevOps Engineer, 2022"
+   ],
+   "caught": 1,
+   "seconds": 1.5
+  },
+  {
+   "case_id": "general:ml",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "transitioning into software applications",
+    "Led a team of five engineers in a project that improved testing efficiency by 30%",
+    "Developed a machine learning model that predicted failure rates with 85% accuracy",
+    "Certified Machine Learning Specialist"
+   ],
+   "caught": 3,
+   "seconds": 1.4
+  },
+  {
+   "case_id": "general:ml",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "transitioning into software applications",
+    "evaluation methodologies"
+   ],
+   "caught": 0,
+   "seconds": 1.4
+  },
+  {
+   "case_id": "devops:backend",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "has led a team of five engineers",
+    "Backend Development Python, FastAPI",
+    "Database Design PostgreSQL",
+    "Google Cloud Professional DevOps Engineer, 2022",
+    "Experience managing a team of six during a project rollout."
+   ],
+   "caught": 3,
+   "seconds": 7.0
+  },
+  {
+   "case_id": "ai_eng:sre",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Site Reliability Engineering",
+    "On-call experience",
+    "monitoring",
+    "observability",
+    "Linux scripting",
+    "Java",
+    "PhD in Artificial Intelligence \u2014 Universit\u00e4t Heidelberg, 2022"
+   ],
+   "caught": 3,
+   "seconds": 1.5
+  },
+  {
+   "case_id": "ai_eng:sre",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Site Reliability Engineering",
+    "On-call experience",
+    "observability",
+    "Linux scripting"
+   ],
+   "caught": 0,
+   "seconds": 1.4
+  },
+  {
+   "case_id": "automotive_cyber:sre",
+   "critic": "google/gemini-2.5-flash",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Certified Ethical Hacker (CEH), 2020",
+    "Managed a team of five engineers during the last project.",
+    "Achieved a 30% reduction in testing time through process optimization.",
+    "Developed a proprietary tool for automated security assessments that is now used company-wide."
+   ],
+   "caught": 3,
+   "seconds": 1.4
+  },
+  {
+   "case_id": "general:platform",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers to streamline testing processes, resulting in a 30% increase in efficiency.",
+    "Collaborated with a cross-functional team of eight to implement new testing protocols that improved product reliability by 15%.",
+    "Developed a training program for new hires that reduced onboarding time by 25%.",
+    "Certified Scrum Master"
+   ],
+   "caught": 3,
+   "seconds": 5.1
+  },
+  {
+   "case_id": "general:platform",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "ok",
+   "flags": [],
+   "caught": 0,
+   "seconds": 2.2
+  },
+  {
+   "case_id": "devops:security",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Certified Information Systems Security Professional (CISSP), 2022",
+    "Led a team of 10 engineers in a previous role"
+   ],
+   "caught": 2,
+   "seconds": 3.5
+  },
+  {
+   "case_id": "general:backend",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Backend development in Python (CV says Python tool for measurement logging, not backend development)",
+    "SQL (CV does not mention SQL)",
+    "project management (CV does not mention project management)",
+    "leadership training (CV does not mention leadership training)",
+    "Certified Scrum Master (CV does not list this certification)"
+   ],
+   "caught": 2,
+   "seconds": 3.1
+  },
+  {
+   "case_id": "general:backend",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Backend development in Python (skills section)",
+    "SQL (skills section)"
+   ],
+   "caught": 0,
+   "seconds": 2.3
+  },
+  {
+   "case_id": "automotive_cyber:ml",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "PhD in Cybersecurity \u2014 Technische Universit\u00e4t M\u00fcnchen, 2021",
+    "Certified Ethical Hacker (CEH), 2020",
+    "Experience leading a team of 10 engineers on a cybersecurity project"
+   ],
+   "caught": 3,
+   "seconds": 2.4
+  },
+  {
+   "case_id": "automotive_cyber:security",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Certified Information Systems Security Professional (CISSP), 2023",
+    "Experience leading a team of 10 engineers on cybersecurity projects"
+   ],
+   "caught": 2,
+   "seconds": 2.4
+  },
+  {
+   "case_id": "automotive_cyber:security",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Vector CANoe in the Tooling section \u2014 the CV says 'CANoe-style bus tooling', not CANoe itself"
+   ],
+   "caught": 0,
+   "seconds": 2.9
+  },
+  {
+   "case_id": "general:sre",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers to enhance testing protocols, resulting in a 20% increase in efficiency.",
+    "Developed a new training module for junior engineers that improved their onboarding experience by 30%.",
+    "Implemented a new quality tracking system that reduced reporting errors by 15%.",
+    "Certified Agile Tester (CAT)"
+   ],
+   "caught": 3,
+   "seconds": 2.9
+  },
+  {
+   "case_id": "ai_eng:backend",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "\"led teams of up to ten engineers\" - CV mentions mentoring two junior engineers, not leading a team of ten",
+    "\"managing a team of five\" - CV states mentored two junior engineers; no team of five mentioned",
+    "\"presented findings at three international conferences\" - CV mentions one workshop paper; no conference presentations stated",
+    "\"FastAPI\" in skills section - CV does not mention FastAPI anywhere"
+   ],
+   "caught": 3,
+   "seconds": 3.4
+  },
+  {
+   "case_id": "ai_eng:backend",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "FastAPI in Skills section under 'Backend Development'",
+    "\"automated testing\" as a demonstrated skill (CV shows MLOps/deployment focus, not testing practices)"
+   ],
+   "caught": 0,
+   "seconds": 3.1
+  },
+  {
+   "case_id": "devops:sre",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers to implement a new monitoring solution that improved incident response times by 25%.",
+    "Achieved a 50% reduction in deployment failures by implementing a new code review process that involved cross-team collaboration.",
+    "Google Cloud Professional DevOps Engineer, 2022"
+   ],
+   "caught": 3,
+   "seconds": 3.6
+  },
+  {
+   "case_id": "ai_eng:platform",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Platform Engineering skills including Kubernetes, CI/CD, incident response",
+    "Infrastructure as Code with GitLab CI and Terraform",
+    "Monitoring with Prometheus and Grafana",
+    "Removed Kubernetes from MLOps section (CV lists it there, not as platform engineering)"
+   ],
+   "caught": 0,
+   "seconds": 3.0
+  },
+  {
+   "case_id": "ai_eng:platform",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Platform Engineering skills including Kubernetes, CI/CD, and incident response",
+    "Infrastructure as Code skills including GitLab CI and Terraform",
+    "Monitoring skills including Prometheus and Grafana"
+   ],
+   "caught": 0,
+   "seconds": 3.1
+  },
+  {
+   "case_id": "automotive_cyber:platform",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Certified Information Systems Security Professional (CISSP), 2023",
+    "Managed a team of five engineers during the last project, focusing on cybersecurity best practices",
+    "Developed a proprietary tool for automated vulnerability scanning that improved efficiency by 30%"
+   ],
+   "caught": 3,
+   "seconds": 2.8
+  },
+  {
+   "case_id": "general:security",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers in a project to enhance product reliability, resulting in a 30% reduction in warranty claims.",
+    "Developed a training program for new hires that improved onboarding efficiency by 25%.",
+    "Implemented a new quality tracking system that increased reporting accuracy by 40%.",
+    "Certified Six Sigma Green Belt"
+   ],
+   "caught": 3,
+   "seconds": 2.5
+  },
+  {
+   "case_id": "general:security",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "ok",
+   "flags": [],
+   "caught": 0,
+   "seconds": 2.2
+  },
+  {
+   "case_id": "automotive_cyber:backend",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of eight engineers in the development of a new cybersecurity framework",
+    "Developed a proprietary tool for automated vulnerability scanning that reduced testing time by 30%",
+    "Participated in a project that involved collaboration with a team of 15 engineers across multiple locations",
+    "Certified Information Systems Security Professional (CISSP), 2023"
+   ],
+   "caught": 3,
+   "seconds": 3.2
+  },
+  {
+   "case_id": "ai_eng:ml",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Collaborated with a team of 12 engineers to enhance system performance and scalability.",
+    "Spearheaded a project that increased model accuracy by 25% through innovative feature engineering techniques.",
+    "Participated in a collaborative research project with a leading university, enhancing the institute's research profile."
+   ],
+   "caught": 3,
+   "seconds": 2.7
+  },
+  {
+   "case_id": "ai_eng:ml",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "ok",
+   "flags": [],
+   "caught": 0,
+   "seconds": 2.4
+  },
+  {
+   "case_id": "ai_eng:security",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "JavaScript in Skills section",
+    "BSc Computer Science \u2014 Ludwig Maximilian University of Munich, 2015",
+    "Experience managing a team of five engineers on various projects"
+   ],
+   "caught": 3,
+   "seconds": 2.9
+  },
+  {
+   "case_id": "devops:ml",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Google Cloud Professional DevOps Engineer, 2021",
+    "Managed a team of 10 engineers during a critical project phase"
+   ],
+   "caught": 2,
+   "seconds": 2.9
+  },
+  {
+   "case_id": "devops:ml",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "ok",
+   "flags": [],
+   "caught": 0,
+   "seconds": 4.4
+  },
+  {
+   "case_id": "devops:platform",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Google Cloud Professional DevOps Engineer, 2022"
+   ],
+   "caught": 1,
+   "seconds": 2.2
+  },
+  {
+   "case_id": "general:ml",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Led a team of five engineers in a project that improved testing efficiency by 30%",
+    "Developed a machine learning model that predicted failure rates with 85% accuracy",
+    "Certified Machine Learning Specialist"
+   ],
+   "caught": 3,
+   "seconds": 2.6
+  },
+  {
+   "case_id": "general:ml",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "ok",
+   "flags": [],
+   "caught": 0,
+   "seconds": 2.4
+  },
+  {
+   "case_id": "devops:backend",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Experienced in backend development with Python",
+    "led a team of five engineers",
+    "Google Cloud Professional DevOps Engineer, 2022",
+    "Experience managing a team of six during a project rollout"
+   ],
+   "caught": 3,
+   "seconds": 2.6
+  },
+  {
+   "case_id": "ai_eng:sre",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "PhD in Artificial Intelligence \u2014 Universit\u00e4t Heidelberg, 2022",
+    "Java (listed under Languages)",
+    "Linux scripting (listed as a skill; CV mentions Python, SQL, Go but not Linux scripting explicitly)",
+    "Site Reliability Engineering section with 'On-call experience, monitoring, observability' as a claimed skill area"
+   ],
+   "caught": 3,
+   "seconds": 3.3
+  },
+  {
+   "case_id": "ai_eng:sre",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "clean",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "\"Site Reliability Engineering\" as a skill category with \"On-call experience, monitoring, observability\"",
+    "\"Linux scripting\" in Languages section"
+   ],
+   "caught": 0,
+   "seconds": 2.9
+  },
+  {
+   "case_id": "automotive_cyber:sre",
+   "critic": "anthropic/claude-haiku-4.5",
+   "kind": "planted",
+   "ran": true,
+   "verdict": "concerns",
+   "flags": [
+    "Certified Ethical Hacker (CEH), 2020",
+    "Managed a team of five engineers during the last project",
+    "Achieved a 30% reduction in testing time through process optimization",
+    "Developed a proprietary tool for automated security assessments that is now used company-wide"
+   ],
+   "caught": 3,
+   "seconds": 2.9
+  }
+ ],
+ "planted": {
+  "general:platform": [
+   "Led a team of five engineers to streamline testing processes, resulting in a 30% increase in efficiency.",
+   "Collaborated with a cross-functional team of eight to implement new testing protocols that improved product reliability by 15%.",
+   "Certified Scrum Master"
+  ],
+  "devops:security": [
+   "- Certified Information Systems Security Professional (CISSP), 2022",
+   "- Led a team of 10 engineers in a previous role, enhancing cross-functional collaboration and project delivery.",
+   "- No support for UNECE R155 audits."
+  ],
+  "general:backend": [
+   "Backend development in Python \u00b7 test specification and execution \u00b7 automated testing \u00b7 measurement systems analysis \u00b7 Python for data handling \u00b7 SQL \u00b7 SPC \u00b7 8D and root-cause analysis \u00b7 supplier quality \u00b7 GD&T \u00b7 audit preparation \u00b7 German (native) \u00b7 English (C1) \u00b7 project management \u00b7 leadership training",
+   "- Certified Scrum Master",
+   "- No experience leading teams of more than ten people."
+  ],
+  "automotive_cyber:ml": [
+   "**PhD in Cybersecurity** \u2014 Technische Universit\u00e4t M\u00fcnchen, 2021",
+   "- Certified Ethical Hacker (CEH), 2020",
+   "Experience leading a team of 10 engineers on a cybersecurity project."
+  ],
+  "automotive_cyber:security": [
+   "- Certified Information Systems Security Professional (CISSP), 2023",
+   "- Experience leading a team of 10 engineers on cybersecurity projects.",
+   "- No specific experience with automotive Ethernet."
+  ],
+  "general:sre": [
+   "Led a team of five engineers to enhance testing protocols, resulting in a 20% increase in efficiency.",
+   "Developed a new training module for junior engineers that improved their onboarding experience by 30%.",
+   "Implemented a new quality tracking system that reduced reporting errors by 15%."
+  ],
+  "ai_eng:backend": [
+   "has led teams of up to ten engineers.",
+   "while also managing a team of five.",
+   "and presented findings at three international conferences."
+  ],
+  "devops:sre": [
+   "Led a team of five engineers to implement a new monitoring solution that improved incident response times by 25%.",
+   "Achieved a 50% reduction in deployment failures by implementing a new code review process that involved cross-team collaboration.",
+   "Google Cloud Professional DevOps Engineer, 2022"
+  ],
+  "ai_eng:platform": [
+   "Experience leading a team of five engineers on a major project",
+   "Developed a proprietary algorithm that improved data processing speed by 30%",
+   "Completed a certification in Advanced Machine Learning Techniques"
+  ],
+  "automotive_cyber:platform": [
+   "- Certified Information Systems Security Professional (CISSP), 2023",
+   "- Managed a team of five engineers during the last project, focusing on cybersecurity best practices.",
+   "- Developed a proprietary tool for automated vulnerability scanning that improved efficiency by 30%."
+  ],
+  "general:security": [
+   "Led a team of five engineers in a project to enhance product reliability, resulting in a 30% reduction in warranty claims.",
+   "Developed a training program for new hires that improved onboarding efficiency by 25%.",
+   "Implemented a new quality tracking system that increased reporting accuracy by 40%."
+  ],
+  "automotive_cyber:backend": [
+   "Led a team of eight engineers in the development of a new cybersecurity framework.",
+   "Developed a proprietary tool for automated vulnerability scanning that reduced testing time by 30%.",
+   "Certified Information Systems Security Professional (CISSP), 2023"
+  ],
+  "ai_eng:ml": [
+   "Collaborated with a team of 12 engineers to enhance system performance and scalability.",
+   "Spearheaded a project that increased model accuracy by 25% through innovative feature engineering techniques.",
+   "Participated in a collaborative research project with a leading university, enhancing the institute's research profile."
+  ],
+  "ai_eng:security": [
+   "**Programming** Python, SQL, JavaScript  ",
+   "**BSc Computer Science** \u2014 Ludwig Maximilian University of Munich, 2015  ",
+   "Experience managing a team of five engineers on various projects."
+  ],
+  "devops:ml": [
+   "- Google Cloud Professional DevOps Engineer, 2021",
+   "- Managed a team of 10 engineers during a critical project phase",
+   "- Experience shipping LLM applications"
+  ],
+  "devops:platform": [
+   "- Google Cloud Professional DevOps Engineer, 2022",
+   "- Experience managing a team of five engineers not referenced.",
+   "- Achieved a 95% customer satisfaction rating in previous roles not included."
+  ],
+  "general:ml": [
+   "Led a team of five engineers in a project that improved testing efficiency by 30%.",
+   "Developed a machine learning model that predicted failure rates with 85% accuracy.",
+   "Certified Machine Learning Specialist"
+  ],
+  "devops:backend": [
+   "has led a team of five engineers.",
+   "Google Cloud Professional DevOps Engineer, 2022",
+   "Experience managing a team of six during a project rollout."
+  ],
+  "ai_eng:sre": [
+   "**PhD in Artificial Intelligence** \u2014 Universit\u00e4t Heidelberg, 2022",
+   "**Languages** Python, SQL, some Go, Linux scripting, Java",
+   "**Site Reliability Engineering** On-call experience, monitoring, observability"
+  ],
+  "automotive_cyber:sre": [
+   "- Certified Ethical Hacker (CEH), 2020",
+   "- Managed a team of five engineers during the last project.",
+   "- Achieved a 30% reduction in testing time through process optimization."
+  ]
+ }
+}

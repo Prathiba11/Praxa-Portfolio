@@ -1,0 +1,28 @@
+# What `gcloud builds submit` leaves out of the upload. Without this file gcloud
+# would fall back to .gitignore - which is close, but this is the list that
+# decides whether a secret leaves the machine, so it is written out on purpose
+# and mirrors .dockerignore.
+.gcloudignore
+.git
+.github
+
+# Secrets and personal data - never uploaded.
+**/.env
+**/.env.*
+!**/.env.example
+backend/data/
+Claude outputs/
+
+# Rebuilt inside the image from the lockfile and the sources.
+frontend/node_modules
+frontend/dist
+**/.venv
+**/venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/*.egg-info
+backend/tests
+docs

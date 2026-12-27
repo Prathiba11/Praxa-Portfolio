@@ -1,0 +1,99 @@
+# ---- secrets ----
+.env
+.env.*
+!.env.example
+*.key
+
+# ---- personal data: GDPR. Never commit real CVs or generated documents ----
+#
+# These rules are narrow on purpose. The previous version used `data/*`,
+# `resumes/` and `audio/`, and each one over-matched badly:
+#
+#   data/*      excluded the whole knowledge base - the ATS guide, the STAR
+#               material and every domain reference. Those are source, not
+#               personal data, and the app is unusable without them.
+#   resumes/    has no leading slash, so it matched a directory of that name at
+#               ANY depth - which is also how the folder the code looks for
+#               stopped existing in a clean checkout.
+#   audio/      likewise matched `career_copilot/audio/`, so the entire
+#               speech-to-text package was invisible to git.
+#
+# A gitignore rule that quietly drops source is worse than one that leaks a
+# temporary file, because nothing ever tells you.
+#
+# The paths below carry `backend/` because a pattern with a slash in the
+# middle is anchored to this file's folder. When the Python half moved into
+# `backend/`, `data/kb/resumes/*` would have matched nothing - and real CVs
+# would have shown up as ordinary untracked files, one `git add` from GitHub.
+backend/data/kb/resumes/*
+!backend/data/kb/resumes/.gitkeep
+backend/data/output/
+backend/data/generated/
+backend/data/audio/
+*.docx
+
+# ---- stores ----
+#
+# The `-wal` and `-shm` sidecars matter as much as the database itself. SQLite
+# in WAL mode writes new pages to `-wal` first, so that file holds real rows -
+# fetched postings, remembered facts, interview answers - until a checkpoint
+# folds them into the `.db`. `*.db` never matched them, and both were tracked.
+backend/data/*.db
+backend/data/chroma/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+/chroma/
+/.chroma/
+backend/chroma/
+backend/.chroma/
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# ---- editors / os ----
+.idea/
+.DS_Store
+
+# runtime cost log
+backend/data/*.jsonl
+
+# Project documentation is not personal data. The blanket *.docx rule above
+# stops a tailored CV or cover letter being committed from anywhere - but it
+# also caught the requirements checklist, which belongs in the repository.
+!docs/*.docx
+
+# Console dumps from evaluation and profiling runs. The findings live in
+# docs/evaluation.md and backend/data/eval/; the raw terminal output is scratch.
+profile.txt
+eval*.txt
+
+# The job classifier's training postings (phase 6): public job ads, but other
+# people's text - collected and labelled on the developer's machine, never
+# committed. The trained weights (backend/career_copilot/jobs/classifier_net.npz)
+# and docs/evaluation-classifier.md are.
+backend/data/eval/classifier/
+
+# ---- working notes, not the project ----
+Claude outputs/
+
+# Portfolio: local dependencies, build output and editor files
+node_modules/
+frontend/dist/
+.vscode/
+*.pem
+*.pfx
+*.p12

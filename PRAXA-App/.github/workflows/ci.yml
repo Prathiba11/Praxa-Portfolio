@@ -1,0 +1,257 @@
+name: CI
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+# Automatic runs were switched off for the submission window in September 2026,
+# on the reasoning that the suite runs locally before every push and CI was a
+# duplicate signal. That was wrong, and the AE.AFA.4.6 review is where it showed:
+# a reviewer who could not run the suite from the files they had also had no CI
+# run to look at instead. The signal was duplicated for the author and unique for
+# everybody else.
+#
+# The docker job below still runs only on demand - see the reason on that job.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    # The Python jobs run inside backend/, where pyproject.toml and the ruff,
+    # mypy and pytest settings live. The frontend job does the same in frontend/.
+    defaults:
+      run:
+        working-directory: backend
+    # Every job carries a timeout. Without one the default is six hours, and a
+    # job that hangs rather than fails burns a month of Actions minutes on a
+    # private repository before anyone notices. These bounds are roughly double
+    # the observed runtime, so a slow day passes and a hang does not.
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install CPU-only dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h . /tmp
+          # Standard CI runs on CPU. Avoid the multi-GB CUDA/NVIDIA dependency set.
+          python -m pip install --no-cache-dir --timeout 120 --retries 3 torch --index-url https://download.pytorch.org/whl/cpu
+          # Keep the selected CPU wheel when resolving the application dependencies.
+          python -c "from importlib.metadata import version; print('torch==' + version('torch'))" > "$RUNNER_TEMP/praxa-cpu-constraints.txt"
+          python -m pip install --no-cache-dir --timeout 120 --retries 3 --constraint "$RUNNER_TEMP/praxa-cpu-constraints.txt" -e ".[dev]"
+          python -m pip check
+          python -c "import torch; assert torch.version.cuda is None, 'CI requires CPU-only torch'; print('PyTorch:', torch.__version__, 'CUDA:', torch.version.cuda)"
+          python -c "from importlib.metadata import distributions; names = sorted(d.metadata['Name'] for d in distributions() if d.metadata['Name'].lower().startswith(('nvidia-', 'cuda-'))); assert not names, f'Unexpected GPU dependencies: {names}'"
+          df -h . /tmp
+      - run: ruff check .
+      - run: ruff format --check .
+  types:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # Install the CPU-only ML stack before the application and dev tools.
+      - name: Install CPU-only dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h . /tmp
+          # Standard CI runs on CPU. Avoid the multi-GB CUDA/NVIDIA dependency set.
+          python -m pip install --no-cache-dir --timeout 120 --retries 3 torch --index-url https://download.pytorch.org/whl/cpu
+          # Keep the selected CPU wheel when resolving the application dependencies.
+          python -c "from importlib.metadata import version; print('torch==' + version('torch'))" > "$RUNNER_TEMP/praxa-cpu-constraints.txt"
+          python -m pip install --no-cache-dir --timeout 120 --retries 3 --constraint "$RUNNER_TEMP/praxa-cpu-constraints.txt" -e ".[dev]"
+          python -m pip check
+          python -c "import torch; assert torch.version.cuda is None, 'CI requires CPU-only torch'; print('PyTorch:', torch.__version__, 'CUDA:', torch.version.cuda)"
+          python -c "from importlib.metadata import distributions; names = sorted(d.metadata['Name'] for d in distributions() if d.metadata['Name'].lower().startswith(('nvidia-', 'cuda-'))); assert not names, f'Unexpected GPU dependencies: {names}'"
+          df -h . /tmp
+      - run: mypy career_copilot
+  test:
+    needs: [lint, types]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: backend
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.12 only. The matrix carried 3.14, which fails at `pip install`
+        # rather than in this code: torch, chromadb and sentence-transformers
+        # do not publish wheels for it, so the job spent its time compiling and
+        # then died. A stated limitation in the README is worth more than a
+        # permanently red check that says nothing about the project.
+        python-version: ["3.12"]
+    # A throwaway Postgres for tests/postgres/, which prove that row-level
+    # security keeps accounts apart inside the database itself. Supabase runs
+    # Postgres 17; so does this. Without CC_TEST_DATABASE_URL those tests skip,
+    # which is what happens on a laptop - so CI is where they always run.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres-ci-not-a-real-password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      # Install the CPU-only ML stack before the application and dev tools.
+      - name: Install CPU-only dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h . /tmp
+          # Standard CI runs on CPU. Avoid the multi-GB CUDA/NVIDIA dependency set.
+          python -m pip install --no-cache-dir --timeout 120 --retries 3 torch --index-url https://download.pytorch.org/whl/cpu
+          # Keep the selected CPU wheel when resolving the application dependencies.
+          python -c "from importlib.metadata import version; print('torch==' + version('torch'))" > "$RUNNER_TEMP/praxa-cpu-constraints.txt"
+          python -m pip install --no-cache-dir --timeout 120 --retries 3 --constraint "$RUNNER_TEMP/praxa-cpu-constraints.txt" -e ".[dev]"
+          python -m pip check
+          python -c "import torch; assert torch.version.cuda is None, 'CI requires CPU-only torch'; print('PyTorch:', torch.__version__, 'CUDA:', torch.version.cuda)"
+          python -c "from importlib.metadata import distributions; names = sorted(d.metadata['Name'] for d in distributions() if d.metadata['Name'].lower().startswith(('nvidia-', 'cuda-'))); assert not names, f'Unexpected GPU dependencies: {names}'"
+          df -h . /tmp
+      # Unit, integration and functional tests. The `live` marker covers the
+      # few that reach a real external service (an LLM, or a model download);
+      # everything else runs with fakes, so CI needs no API key and no network.
+      #
+      # The values below are placeholders and are never sent anywhere: the
+      # deselected `live` tests are the only ones that open a connection. They
+      # exist because `Settings` validates its required fields at import time,
+      # and any test that reaches `get_settings()` without a fixture would
+      # otherwise fail on a machine with no `.env` - which is every machine but
+      # the developer's own. The docker job has always passed the same pair in.
+      - run: pytest -m "not live" --cov=career_copilot --cov-report=term-missing
+        env:
+          OPENROUTER_API_KEY: sk-or-v1-ci-not-a-real-key
+          CC_MODEL: openai/gpt-4o-mini
+          CC_TEST_DATABASE_URL: postgresql://postgres:postgres-ci-not-a-real-password@localhost:5432/postgres
+  frontend:
+    # There was no frontend job until the AE.AFA.4.6 review asked for one, which
+    # meant the half of the project a reviewer actually looks at was the half CI
+    # never built. These three commands are exactly what runs locally before a
+    # push, in the same order.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      # `npm ci` rather than `npm install`: it installs exactly the lockfile and
+      # fails if package.json and the lock have drifted, which is the whole
+      # point of running this on a clean machine.
+      - run: npm ci
+      - run: npx tsc -b --force
+      - run: npx eslint src --max-warnings=0
+      - run: npm run build
+  docker:
+    # ON DEMAND ONLY. Run it from the Actions tab with "Run workflow", or:
+    #     gh workflow run CI
+    #
+    # The image is what a reviewer or a deployment actually runs, so a broken
+    # Dockerfile should be caught here rather than during a demo. This job was
+    # killed at six hours, and later at twenty-five minutes, and the blame went
+    # to installing torch. That was wrong: the builder stage had no WORKDIR, so
+    # `pip install .` ran in `/` and setuptools tried to package the whole
+    # filesystem - it never finished (defect W30, found on the first Cloud
+    # Build, fixed in the Dockerfile). It stays on a button until it has been
+    # seen to pass in its new form.
+    if: github.event_name == 'workflow_dispatch'
+    needs: [lint, types]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          load: true
+          # Without this the image is built untagged and the run step below
+          # fails with "Unable to find image 'career-copilot:ci'".
+          tags: career-copilot:ci
+          # No layer cache. `cache-to: type=gha,mode=max` exports every
+          # intermediate layer, and this image is several gigabytes. That upload
+          # never finished inside the budget, so `cache-from` never had anything
+          # to restore either: every run paid for a cold build AND an export
+          # nobody would read.
+          provenance: false
+      # CC_AUTH_REQUIRED=false in both runs below: sign-in is on by default and
+      # the app refuses to start without a Supabase project, which CI has not got.
+      # The checks here are that the image imports and serves, not who may log in.
+      #
+      # A build that produces an image which cannot start is not a passing
+      # build. This imports the app inside the container, which exercises every
+      # module-level import path without needing an API key.
+      #
+      # `timeout 300` as well as the job timeout: if an import reaches out for a
+      # model download and blocks on a terminal that is not there, the step
+      # should fail in five minutes with a message, not hang the whole job.
+      - name: Container imports the application
+        timeout-minutes: 6
+        run: |
+          docker run --rm \
+            -e OPENROUTER_API_KEY=sk-or-v1-ci-not-a-real-key \
+            -e CC_MODEL=openai/gpt-4o-mini \
+            -e CC_AUTH_REQUIRED=false \
+            -e HF_HUB_OFFLINE=1 \
+            -e TRANSFORMERS_OFFLINE=1 \
+            career-copilot:ci \
+            timeout 300 python -c "import career_copilot, career_copilot.agent, career_copilot.tools; print('ok')"
+
+      # Importing is not serving. This starts the container the way a reviewer
+      # would and checks two things: that the API answers, and that the page
+      # served at / is the React bundle. The second check is the one that would
+      # have caught this image shipping the old Streamlit interface for a whole
+      # module - an import test passed the entire time.
+      - name: Container serves the application
+        timeout-minutes: 6
+        run: |
+          docker run -d --name smoke -p 8000:8000 \
+            -e OPENROUTER_API_KEY=sk-or-v1-ci-not-a-real-key \
+            -e CC_MODEL=openai/gpt-4o-mini \
+            -e CC_AUTH_REQUIRED=false \
+            -e CC_WARM_MODELS=false \
+            -e HF_HUB_OFFLINE=1 \
+            -e TRANSFORMERS_OFFLINE=1 \
+            career-copilot:ci
+
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://localhost:8000/api/health > /dev/null; then break; fi
+            if [ "$attempt" = "30" ]; then
+              echo "::error::the API never became healthy"
+              docker logs smoke
+              exit 1
+            fi
+            sleep 2
+          done
+
+          curl -fsS http://localhost:8000/api/health | tee /dev/stderr | grep -q '"status"'
+
+          # The single-page mount returns index.html for unknown paths, so this
+          # asserts on what that file contains rather than on the status code.
+          body=$(curl -fsS http://localhost:8000/)
+          echo "$body" | grep -q '<div id="root">' \
+            || { echo "::error::/ did not serve the React bundle"; echo "$body" | head -20; exit 1; }
+
+          docker rm -f smoke

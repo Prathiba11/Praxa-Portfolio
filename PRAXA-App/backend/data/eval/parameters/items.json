@@ -1,0 +1,303 @@
+[
+ {
+  "task": "answer",
+  "item_id": "golden-1",
+  "label": "my container keeps dying and the logs just stop - where do I start looking?",
+  "payload": {
+   "question": "my container keeps dying and the logs just stop - where do I start looking?",
+   "expected": [
+    "kubernetes_and_containers.md"
+   ],
+   "sources": [
+    {
+     "index": 1,
+     "citation": "kubernetes_and_containers.md - Resources, health and scaling",
+     "source": "kubernetes_and_containers.md",
+     "section": "Resources, health and scaling",
+     "text": "### Resources, health and scaling\n\n- **Requests and limits** \u2014 requests drive scheduling, limits cap consumption.\n  Exceeding a memory limit means the container is killed (`OOMKilled`); exceeding\n  a CPU limit means throttling, which is much harder to diagnose because the pod\n  looks healthy while running slowly.\n- **Probes** \u2014 `liveness` (restart if failing), `readiness` (remove from service\n  endpoints if failing), `startup` (allow slow initialisation without the liveness\n  probe killing it). Misconfigured liveness probes cause restart loops in\n  otherwise healthy applications.\n- **HorizontalPodAutoscaler** \u2014 scales replica count on CPU, memory or custom\n  metrics. Requires resource requests to be set, or it has no baseline."
+    },
+    {
+     "index": 2,
+     "citation": "kubernetes_and_containers.md - Why containers",
+     "source": "kubernetes_and_containers.md",
+     "section": "Why containers",
+     "text": "## Why containers\n\nA container packages an application with its dependencies and runs it as an\nisolated process on a shared kernel. Compared with a virtual machine it starts in\nmilliseconds rather than seconds and carries no guest OS, at the cost of weaker\nisolation \u2014 containers share the host kernel, so a kernel vulnerability crosses\nthe boundary.\n\nThe engineering value is **reproducibility**: the image that passed CI is the\nartefact that runs in production, so \"works on my machine\" stops being a class of\nbug."
+    },
+    {
+     "index": 3,
+     "citation": "sre_and_dora.md - Practical observations",
+     "source": "sre_and_dora.md",
+     "section": "Practical observations",
+     "text": "## Practical observations\n\n- **Dashboards nobody looks at are wasted work.** A dashboard should answer a\n  specific question someone actually asks.\n- **The first useful SLO is usually availability of the main user-facing path.**\n  Starting with a comprehensive SLO framework rarely survives contact with\n  reality.\n- **Metrics used for internal engineering analysis are as valuable as alerting\n  metrics** \u2014 build durations, queue times, failure rates by stage. That is how you\n  find out where delivery actually slows down, rather than guessing.\n- **In regulated environments, observability data doubles as evidence.** Build\n  provenance, deployment records and monitoring history are exactly what a process\n  audit asks for, and generating them automatically beats reconstructing them."
+    },
+    {
+     "index": 4,
+     "citation": "kubernetes_and_containers.md - Workload objects",
+     "source": "kubernetes_and_containers.md",
+     "section": "Workload objects",
+     "text": "### Workload objects\n\n| object | purpose |\n|---|---|\n| **Pod** | the smallest deployable unit; one or more containers sharing network and storage |\n| **ReplicaSet** | maintains a specified number of pod replicas |\n| **Deployment** | manages ReplicaSets to give rolling updates and rollback |\n| **StatefulSet** | stable identities and persistent storage per replica, for databases and similar |\n| **DaemonSet** | one pod per node, for agents such as log or metric collectors |\n| **Job / CronJob** | run-to-completion and scheduled work |"
+    },
+    {
+     "index": 5,
+     "citation": "kubernetes_and_containers.md - Diagnosing the common failures",
+     "source": "kubernetes_and_containers.md",
+     "section": "Diagnosing the common failures",
+     "text": "## Diagnosing the common failures\n\n| symptom | usual cause |\n|---|---|\n| `CrashLoopBackOff` | the application exits on start \u2014 check `kubectl logs --previous` |\n| `OOMKilled` | memory limit too low, or a leak |\n| `ImagePullBackOff` | wrong image name or tag, or missing registry credentials |\n| `Pending` | no node satisfies the resource requests, or an unbound volume claim |\n| Slow but \"healthy\" | CPU throttling from a limit set too low |\n| Intermittent 5xx | readiness probe wrong, so traffic reaches pods that are not ready |\n\nDiagnostic order that works: `kubectl get pods` \u2192 `kubectl describe pod` (events\nare at the bottom and usually contain the answer) \u2192 `kubectl logs`, with\n`--previous` for a crashed container \u2192 check resource usage \u2192 check the service\nendpoints actually resolve to pods."
+    }
+   ]
+  }
+ },
+ {
+  "task": "answer",
+  "item_id": "golden-2",
+  "label": "how do I show a manager in numbers whether we are shipping quickly and safely?",
+  "payload": {
+   "question": "how do I show a manager in numbers whether we are shipping quickly and safely?",
+   "expected": [
+    "sre_and_dora.md"
+   ],
+   "sources": [
+    {
+     "index": 1,
+     "citation": "salary_and_negotiation.md - Practical observations",
+     "source": "salary_and_negotiation.md",
+     "section": "Practical observations",
+     "text": "## Practical observations\n\n- **Silence is a tool and it is uncomfortable.** After naming a number, stop\n  talking. The pause usually gets filled by the other side.\n- **Everything agreed verbally should appear in the contract.** A remote\n  arrangement that lives only in a hiring manager's memory does not survive that\n  manager leaving.\n- **Check the notice period and probation terms** with the same attention as the\n  salary; in Germany they materially affect how quickly you could move again.\n- **A withdrawn offer over a polite, well-reasoned counter is rare** \u2014 and where\n  it happens, it has told you something useful about the employer."
+    },
+    {
+     "index": 2,
+     "citation": "iso_26262_functional_safety.md - ASIL: how a hazard gets a level",
+     "source": "iso_26262_functional_safety.md",
+     "section": "ASIL: how a hazard gets a level",
+     "text": "- **Production, operation, service and decommissioning.**\n- **Supporting processes** \u2014 configuration and change management, verification,\n  documentation, qualification of software tools, and the **safety case**: the\n  structured argument, supported by evidence, that the item is acceptably safe."
+    },
+    {
+     "index": 3,
+     "citation": "data_quality_and_analytics.md - A/B test basics",
+     "source": "data_quality_and_analytics.md",
+     "section": "A/B test basics",
+     "text": "Common mistakes:\n\n- **Peeking** \u2014 checking repeatedly and stopping at the first significant result\n  inflates false positives, unless a sequential testing method is used.\n- **Multiple comparisons** \u2014 testing many metrics or segments makes some\n  \"significant\" by chance.\n- **Sample ratio mismatch** \u2014 if the split is not close to the planned ratio,\n  assignment is broken and the result is not trustworthy.\n\nStatistical significance is not practical significance; a tiny effect can be\nsignificant with enough users and still not be worth shipping."
+    },
+    {
+     "index": 4,
+     "citation": "modelling_and_warehousing.md - Types of facts and measures",
+     "source": "modelling_and_warehousing.md",
+     "section": "Types of facts and measures",
+     "text": "### Types of facts and measures\n\n- **Transaction facts** \u2014 one row per event.\n- **Periodic snapshot facts** \u2014 the state at regular intervals, such as daily\n  account balances.\n- **Accumulating snapshot facts** \u2014 one row per process instance, updated as it\n  passes milestones (order placed, shipped, delivered).\n- **Additive measures** can be summed across all dimensions (revenue).\n  **Semi-additive** ones cannot be summed over time (balances).\n  **Non-additive** ones cannot be summed at all (ratios, percentages \u2014 recompute\n  from components instead)."
+    },
+    {
+     "index": 5,
+     "citation": "cloud_cost_and_capacity.md - Making it visible",
+     "source": "cloud_cost_and_capacity.md",
+     "section": "Making it visible",
+     "text": "## Making it visible\n\nNothing is controlled that is not attributed. Practical order:\n\n1. **Tag everything** \u2014 owner, environment, service, cost centre \u2014 and enforce it\n   in policy, because untagged resources become permanently unowned.\n2. **Show cost per team or service**, not one total. A single number is nobody's\n   problem.\n3. **Alert on the derivative, not the level.** \"Spend is 40% above the same day\n   last week\" is actionable; a monthly total is a postmortem.\n4. **Put a cost estimate in the pull request** for infrastructure changes.\n   Infracost and similar tools do this from a Terraform plan, and it moves the\n   conversation to before the merge."
+    }
+   ]
+  }
+ },
+ {
+  "task": "answer",
+  "item_id": "golden-3",
+  "label": "when is it reasonable to stop building features for a while and work on stability instead?",
+  "payload": {
+   "question": "when is it reasonable to stop building features for a while and work on stability instead?",
+   "expected": [
+    "sre_and_dora.md"
+   ],
+   "sources": [
+    {
+     "index": 1,
+     "citation": "mlops_lifecycle.md - 7 \u00b7 Monitoring",
+     "source": "mlops_lifecycle.md",
+     "section": "7 \u00b7 Monitoring",
+     "text": "### 7 \u00b7 Monitoring\n\nThe part most projects skip and then regret.\n\n- **Operational** \u2014 latency, throughput, error rate, saturation. Same as any\n  service.\n- **Data drift** \u2014 the input distribution has moved away from training. Detect with\n  population stability index, KL divergence, or Kolmogorov\u2013Smirnov tests per\n  feature.\n- **Concept drift** \u2014 the relationship between inputs and the target has changed.\n  Harder: you need labels, which usually arrive late.\n- **Prediction drift** \u2014 the output distribution has shifted. A useful early\n  proxy when labels are delayed.\n- **Data quality in production** \u2014 schema violations, sudden null spikes, a\n  feature pipeline that silently started returning zeros."
+    },
+    {
+     "index": 2,
+     "citation": "delivery_debugging_and_teamwork.md - Trunk-based development versus feature branches",
+     "source": "delivery_debugging_and_teamwork.md",
+     "section": "Trunk-based development versus feature branches",
+     "text": "### Trunk-based development versus feature branches\n\n- **Trunk-based development** \u2014 everyone integrates into the main branch at\n  least daily, using short-lived branches or none. Unfinished work hides behind\n  **feature flags**. Associated with higher delivery performance in the DORA\n  research.\n- **Feature branches** \u2014 each feature lives on its own branch until done.\n  Familiar and easy to review, but long-lived branches drift and produce painful\n  merges.\n- **GitFlow** \u2014 develop, release and hotfix branches. Suits versioned, scheduled\n  releases (installed software); usually too heavy for continuously deployed\n  web services.\n\nA strong answer ties the choice to release model and team size rather than\ndeclaring one correct."
+    },
+    {
+     "index": 3,
+     "citation": "mlops_lifecycle.md - 2 \u00b7 Feature engineering",
+     "source": "mlops_lifecycle.md",
+     "section": "2 \u00b7 Feature engineering",
+     "text": "### 2 \u00b7 Feature engineering\n\n- Transformations must be **identical in training and serving**, or you get\n  training\u2013serving skew: a model that performs well offline and badly in\n  production, for no visible reason.\n- A **feature store** solves this by computing features once and serving the same\n  definitions to both paths. Worth it at scale; overhead below it.\n\n### 3 \u00b7 Training and experimentation\n\n- **Experiment tracking** \u2014 every run records its parameters, code version, data\n  version, metrics and artefacts. MLflow and Weights & Biases are common. Without\n  this, \"which configuration produced the good model?\" is unanswerable within a\n  week.\n- **Reproducibility** \u2014 fixed seeds, pinned dependencies, containerised\n  environments.\n- **Hyperparameter search** \u2014 grid, random, or Bayesian; log everything."
+    },
+    {
+     "index": 4,
+     "citation": "sre_and_dora.md - The insight worth stating in an interview",
+     "source": "sre_and_dora.md",
+     "section": "The insight worth stating in an interview",
+     "text": "### The insight worth stating in an interview\n\nThe intuition is that speed trades against stability. The DORA finding is the\nopposite: **the same practices improve both.** Small batches, automated testing,\ntrunk-based development, loose coupling and fast feedback make deployments both\nmore frequent and less likely to break \u2014 because a small change is easier to\nverify, easier to reason about, and easier to revert.\n\n### How they get misused\n\n- **Measuring teams against each other.** Contexts differ; the metrics are for a\n  team's own trend line.\n- **Optimising deployment frequency alone.** Deploying more often while the\n  failure rate climbs is not improvement.\n- **Treating them as a maturity score** rather than a diagnostic. The value is in\n  asking *why* lead time is long, not in the number itself."
+    }
+   ]
+  }
+ },
+ {
+  "task": "answer",
+  "item_id": "golden-4",
+  "label": "why is it safer for the cluster to pull its own configuration than for a pipeline to push it?",
+  "payload": {
+   "question": "why is it safer for the cluster to pull its own configuration than for a pipeline to push it?",
+   "expected": [
+    "cicd_and_gitops.md"
+   ],
+   "sources": [
+    {
+     "index": 1,
+     "citation": "cicd_and_gitops.md - GitOps",
+     "source": "cicd_and_gitops.md",
+     "section": "GitOps",
+     "text": "## GitOps\n\nThe core idea: **the desired state of the system lives in git, and a controller\nrunning inside the cluster continuously reconciles reality toward it.**\n\nConsequences:\n\n- **Git is the single source of truth.** No manual `kubectl apply`; a change is a\n  commit.\n- **Pull-based rather than push-based.** The cluster fetches its own desired\n  state, so CI needs no cluster credentials \u2014 a significant security improvement\n  over a pipeline that holds admin access.\n- **Drift detection and self-healing.** A manual change is detected and reverted.\n- **The audit trail is the git history.** Who changed what, when, reviewed by whom\n  \u2014 for free.\n- **Rollback is `git revert`.**"
+    },
+    {
+     "index": 2,
+     "citation": "cloud_cost_and_capacity.md - Kubernetes specifics",
+     "source": "cloud_cost_and_capacity.md",
+     "section": "Kubernetes specifics",
+     "text": "## Kubernetes specifics\n\n- **Requests and limits are the cost model.** The scheduler packs on *requests*,\n  so a pod requesting 2 CPU and using 0.1 wastes 1.9 CPU of cluster capacity\n  whatever the node graph says. Most cluster overspend is over-requesting.\n- **CPU limits cause throttling**, and throttling looks like a latency problem\n  rather than a configuration one. Many teams set memory limits and leave CPU\n  limits off deliberately.\n- **Cluster autoscaler and pod autoscaler have to agree.** An HPA that adds pods\n  no node can fit, on a cluster whose autoscaler cannot add nodes of that shape,\n  produces pending pods and no capacity.\n- **Bin packing beats node count.** A few large nodes at high utilisation usually\n  cost less than many small ones, up to the blast radius you are willing to\n  accept."
+    },
+    {
+     "index": 3,
+     "citation": "kubernetes_and_containers.md - Security in a cluster",
+     "source": "kubernetes_and_containers.md",
+     "section": "Security in a cluster",
+     "text": "## Security in a cluster\n\n- **RBAC** \u2014 least privilege for both humans and service accounts; audit for\n  cluster-admin bindings\n- **Pod security** \u2014 no privileged containers, no host network or host path\n  mounts unless genuinely necessary, read-only root filesystem where possible,\n  drop unneeded Linux capabilities\n- **Image provenance** \u2014 trusted registries, signed images, admission control to\n  reject unscanned or unsigned images\n- **Secrets** \u2014 external secret managers rather than plain Kubernetes Secrets for\n  anything sensitive; never in `git` unencrypted\n- **Network** \u2014 default-deny NetworkPolicies, so a compromised pod cannot\n  freely reach the rest of the cluster"
+    },
+    {
+     "index": 4,
+     "citation": "cloud_cost_and_capacity.md - Capacity and autoscaling",
+     "source": "cloud_cost_and_capacity.md",
+     "section": "Capacity and autoscaling",
+     "text": "## Capacity and autoscaling\n\nHorizontal autoscaling on a lagging signal is the common mistake: CPU rises,\nscaling begins, instances take ninety seconds to become healthy, and the traffic\nspike is over before capacity arrives. What helps:\n\n- Scale on a **leading indicator** where one exists \u2014 queue depth, request\n  concurrency, connection count \u2014 rather than CPU alone.\n- **Scale out fast, scale in slow.** The cost of one extra instance for ten\n  minutes is trivial; the cost of a flapping scale-in during a rising load is an\n  outage.\n- Keep **headroom** for the failure you designed for. If the design survives the\n  loss of one availability zone, the cluster has to run below the level where two\n  thirds of it can carry everything.\n- **Warm pools and pre-pulled images** shorten time-to-healthy, which is usually a\n  better lever than a more aggressive threshold."
+    },
+    {
+     "index": 5,
+     "citation": "cicd_and_gitops.md - GitHub Actions specifics",
+     "source": "cicd_and_gitops.md",
+     "section": "GitHub Actions specifics",
+     "text": "A common inefficiency worth catching: triggering on both `push` and\n`pull_request` produces duplicate runs for every push to a branch with an open PR.\nScoping `push` to the default branch fixes it."
+    }
+   ]
+  }
+ },
+ {
+  "task": "tailor",
+  "item_id": "general:ml",
+  "label": "general CV x Machine Learning Engineer, LLM Applications",
+  "payload": {
+   "cv": "# Ines Faller\n\nStuttgart, Germany \u00b7 ines.faller@example.invalid \u00b7 +49 000 0000000\n\n_Sample CV. Ines Faller is not a real person and none of the employers below\nexist. This file ships with the repository so that a reviewer who clones it can\nuse the General track without needing anyone's real CV._\n\n## Summary\n\nTest and quality engineer, nine years in manufacturing and mechanical systems,\nmoving between hardware bring-up, test automation and supplier quality. Reads a\nspecification closely and is usually the one who notices the requirement nobody\ncosted. Works in German and English.\n\n## Senior Test Engineer \u2014 Hallmayer Antriebstechnik GmbH\n\n_Esslingen \u00b7 June 2021 \u2013 present_\n\n- Rebuilt the end-of-line test rig for a drive unit family, cutting cycle time\n  from 340 to 195 seconds and removing two manual handling steps.\n- Introduced automated measurement logging where results had been transcribed by\n  hand; traceability complaints from the customer audit dropped to zero the\n  following year.\n- Took over supplier quality for three casting suppliers. Defined incoming\n  inspection criteria with them rather than for them, which cut rejected batches\n  by roughly half over eighteen months.\n- Mentored two apprentices through their final year, both of whom stayed on.\n\n## Test Engineer \u2014 Wieland Pr\u00e4zisionstechnik AG\n\n_Reutlingen \u00b7 September 2017 \u2013 May 2021_\n\n- Wrote and maintained the test specification for a hydraulic valve programme,\n  covering 240 requirements across four variants.\n- Built a Python tool that compared measurement logs against tolerance bands and\n  flagged drift before it reached the out-of-spec threshold; it caught a\n  machining fault two weeks before it would have produced scrap.\n- Ran the root-cause process for field returns, presenting monthly to the\n  programme lead.\n\n## Quality Technician \u2014 Brunnenmayer Systeme GmbH\n\n_T\u00fcbingen \u00b7 August 2015 \u2013 August 2017_\n\n- Incoming goods inspection, measurement equipment calibration, and 8D reports.\n- Trained on statistical process control and applied it to two production lines.\n\n## Education\n\n**Diplom-Ingenieur (FH), Mechanical Engineering** \u2014 Hochschule Esslingen, 2015\n\n## Skills\n\nTest specification and execution \u00b7 measurement systems analysis \u00b7 Python for\ndata handling \u00b7 SPC \u00b7 8D and root-cause analysis \u00b7 supplier quality \u00b7 GD&T \u00b7\naudit preparation \u00b7 German (native) \u00b7 English (C1)\n\n## Certifications\n\n- ISTQB Certified Tester, Foundation Level\n- Internal auditor, ISO 9001\n",
+   "posting": {
+    "id": "ml",
+    "title": "Machine Learning Engineer, LLM Applications",
+    "company": "Lumenhaus AI",
+    "location": "Berlin (hybrid)",
+    "text": "Lumenhaus AI builds retrieval-augmented assistants for regulated industries. As an ML Engineer you will design RAG pipelines, evaluate retrieval quality, build tool-calling agents, and run models in production with monitoring and cost control. Must have: Python, experience shipping LLM applications, evaluation methodology. Nice to have: PyTorch, vector databases, published work, team leadership."
+   }
+  }
+ },
+ {
+  "task": "tailor",
+  "item_id": "general:platform",
+  "label": "general CV x Senior Platform Engineer",
+  "payload": {
+   "cv": "# Ines Faller\n\nStuttgart, Germany \u00b7 ines.faller@example.invalid \u00b7 +49 000 0000000\n\n_Sample CV. Ines Faller is not a real person and none of the employers below\nexist. This file ships with the repository so that a reviewer who clones it can\nuse the General track without needing anyone's real CV._\n\n## Summary\n\nTest and quality engineer, nine years in manufacturing and mechanical systems,\nmoving between hardware bring-up, test automation and supplier quality. Reads a\nspecification closely and is usually the one who notices the requirement nobody\ncosted. Works in German and English.\n\n## Senior Test Engineer \u2014 Hallmayer Antriebstechnik GmbH\n\n_Esslingen \u00b7 June 2021 \u2013 present_\n\n- Rebuilt the end-of-line test rig for a drive unit family, cutting cycle time\n  from 340 to 195 seconds and removing two manual handling steps.\n- Introduced automated measurement logging where results had been transcribed by\n  hand; traceability complaints from the customer audit dropped to zero the\n  following year.\n- Took over supplier quality for three casting suppliers. Defined incoming\n  inspection criteria with them rather than for them, which cut rejected batches\n  by roughly half over eighteen months.\n- Mentored two apprentices through their final year, both of whom stayed on.\n\n## Test Engineer \u2014 Wieland Pr\u00e4zisionstechnik AG\n\n_Reutlingen \u00b7 September 2017 \u2013 May 2021_\n\n- Wrote and maintained the test specification for a hydraulic valve programme,\n  covering 240 requirements across four variants.\n- Built a Python tool that compared measurement logs against tolerance bands and\n  flagged drift before it reached the out-of-spec threshold; it caught a\n  machining fault two weeks before it would have produced scrap.\n- Ran the root-cause process for field returns, presenting monthly to the\n  programme lead.\n\n## Quality Technician \u2014 Brunnenmayer Systeme GmbH\n\n_T\u00fcbingen \u00b7 August 2015 \u2013 August 2017_\n\n- Incoming goods inspection, measurement equipment calibration, and 8D reports.\n- Trained on statistical process control and applied it to two production lines.\n\n## Education\n\n**Diplom-Ingenieur (FH), Mechanical Engineering** \u2014 Hochschule Esslingen, 2015\n\n## Skills\n\nTest specification and execution \u00b7 measurement systems analysis \u00b7 Python for\ndata handling \u00b7 SPC \u00b7 8D and root-cause analysis \u00b7 supplier quality \u00b7 GD&T \u00b7\naudit preparation \u00b7 German (native) \u00b7 English (C1)\n\n## Certifications\n\n- ISTQB Certified Tester, Foundation Level\n- Internal auditor, ISO 9001\n",
+   "posting": {
+    "id": "platform",
+    "title": "Senior Platform Engineer",
+    "company": "Veltrano Systems",
+    "location": "Stuttgart",
+    "text": "Veltrano Systems builds fleet software for commercial vehicles. We are looking for a Senior Platform Engineer to own our Kubernetes platform and CI/CD. You will run GitLab CI pipelines, manage infrastructure as code with Terraform, operate Prometheus and Grafana monitoring, and lead incident response. Must have: 5+ years in platform or DevOps roles, Kubernetes in production, Terraform. Nice to have: AWS certifications, Go, experience mentoring engineers. German is a plus."
+   }
+  }
+ },
+ {
+  "task": "tailor",
+  "item_id": "devops:security",
+  "label": "devops CV x Automotive Cybersecurity Engineer",
+  "payload": {
+   "cv": "# Marek Duvall\n\nStuttgart, Germany \u00b7 marek.duvall@example.invalid \u00b7 +49 000 0000000\n\n_Sample CV. Marek Duvall is not a real person and none of the employers below\nexist. This file ships with the repository so that a reviewer who clones it can\nrun the whole application without needing anyone's real CV._\n\n## Summary\n\nPlatform engineer, seven years, mostly on the boundary between application\nteams and the infrastructure they deploy onto. Comfortable owning a CI system\nend to end and unpicking why a deployment that worked in staging does not work\nin production. Prefers making the slow thing measurable before making it fast.\n\n## Senior Platform Engineer \u2014 Nordwerk Mobility GmbH\n\n_Stuttgart \u00b7 March 2022 \u2013 present_\n\n- Migrated 34 services from a hand-rolled Jenkins estate to GitLab CI with a\n  shared pipeline template. Median build time fell from 19 minutes to 6, and the\n  number of pipeline definitions teams maintained themselves went from 34 to 1.\n- Introduced progressive delivery with Argo Rollouts. Two releases were rolled\n  back automatically on error-rate breach in the first quarter, neither of which\n  reached more than 5% of traffic.\n- Owned the Kubernetes upgrade path across three clusters, 1.24 through 1.28,\n  with no unplanned downtime. Wrote the deprecation-scan step that now blocks a\n  merge if a manifest uses an API version removed in the next release.\n- Cut observability spend 38% by sampling traces by route rather than uniformly,\n  after showing that 71% of the volume came from two health-check endpoints.\n- Ran the on-call handbook rewrite. Median time-to-acknowledge fell from 14\n  minutes to 4 once alerts carried a runbook link and a named owner.\n\n## DevOps Engineer \u2014 Talstrom Logistik AG\n\n_Karlsruhe \u00b7 August 2019 \u2013 February 2022_\n\n- Built the Terraform module library the platform team still uses: networking,\n  RDS, IAM roles, each with a golden-path example and a policy test.\n- Replaced overnight snapshot restores with continuous replication to a warm\n  standby, taking the tested recovery point from 24 hours to 15 minutes.\n- Containerised a Java monolith that had been deployed by hand for six years.\n  Deployment went from a two-person, ninety-minute ritual to a merge.\n- Set up the first SLOs the company had: availability and latency for the four\n  customer-facing services, with error budgets reviewed monthly.\n\n## Systems Administrator \u2014 Halbmond Verlag\n\n_Mannheim \u00b7 September 2017 \u2013 July 2019_\n\n- Ran the VMware estate and the backup regime for a 200-person publisher.\n- Automated user provisioning with Ansible, removing a recurring two-day task\n  from every onboarding week.\n- First exposure to infrastructure as code, and the reason for the move to\n  platform work.\n\n## Skills\n\n**Orchestration** Kubernetes, Helm, Argo CD, Argo Rollouts\n**CI/CD** GitLab CI, GitHub Actions, Jenkins (legacy estates)\n**Infrastructure as code** Terraform, Ansible, Pulumi (evaluation only)\n**Cloud** AWS (EKS, RDS, IAM, S3), some Azure\n**Observability** Prometheus, Grafana, OpenTelemetry, Loki\n**Languages** Go, Python, Bash\n\n## Education\n\n**BSc Computer Science** \u2014 Hochschule Ravensburg-Weingarten, 2017\n\n## Certifications\n\n- Certified Kubernetes Administrator (CKA), 2021\n- AWS Solutions Architect \u2013 Associate, 2020\n\n## Languages\n\nGerman (native), English (C1)\n",
+   "posting": {
+    "id": "security",
+    "title": "Automotive Cybersecurity Engineer",
+    "company": "Kessbach Automotive",
+    "location": "Munich",
+    "text": "Kessbach Automotive is hiring an Automotive Cybersecurity Engineer for our ECU programme. Responsibilities: threat analysis and risk assessment (TARA) under ISO/SAE 21434, penetration testing of ECUs over CAN and automotive Ethernet, security requirements for suppliers, and support for UNECE R155 audits. Must have: hands-on TARA experience, CAN tooling such as Vector CANoe, scripting in Python. Nice to have: CISSP or similar certification, experience with HSMs and secure boot."
+   }
+  }
+ },
+ {
+  "task": "tailor",
+  "item_id": "general:backend",
+  "label": "general CV x Backend Engineer (Python)",
+  "payload": {
+   "cv": "# Ines Faller\n\nStuttgart, Germany \u00b7 ines.faller@example.invalid \u00b7 +49 000 0000000\n\n_Sample CV. Ines Faller is not a real person and none of the employers below\nexist. This file ships with the repository so that a reviewer who clones it can\nuse the General track without needing anyone's real CV._\n\n## Summary\n\nTest and quality engineer, nine years in manufacturing and mechanical systems,\nmoving between hardware bring-up, test automation and supplier quality. Reads a\nspecification closely and is usually the one who notices the requirement nobody\ncosted. Works in German and English.\n\n## Senior Test Engineer \u2014 Hallmayer Antriebstechnik GmbH\n\n_Esslingen \u00b7 June 2021 \u2013 present_\n\n- Rebuilt the end-of-line test rig for a drive unit family, cutting cycle time\n  from 340 to 195 seconds and removing two manual handling steps.\n- Introduced automated measurement logging where results had been transcribed by\n  hand; traceability complaints from the customer audit dropped to zero the\n  following year.\n- Took over supplier quality for three casting suppliers. Defined incoming\n  inspection criteria with them rather than for them, which cut rejected batches\n  by roughly half over eighteen months.\n- Mentored two apprentices through their final year, both of whom stayed on.\n\n## Test Engineer \u2014 Wieland Pr\u00e4zisionstechnik AG\n\n_Reutlingen \u00b7 September 2017 \u2013 May 2021_\n\n- Wrote and maintained the test specification for a hydraulic valve programme,\n  covering 240 requirements across four variants.\n- Built a Python tool that compared measurement logs against tolerance bands and\n  flagged drift before it reached the out-of-spec threshold; it caught a\n  machining fault two weeks before it would have produced scrap.\n- Ran the root-cause process for field returns, presenting monthly to the\n  programme lead.\n\n## Quality Technician \u2014 Brunnenmayer Systeme GmbH\n\n_T\u00fcbingen \u00b7 August 2015 \u2013 August 2017_\n\n- Incoming goods inspection, measurement equipment calibration, and 8D reports.\n- Trained on statistical process control and applied it to two production lines.\n\n## Education\n\n**Diplom-Ingenieur (FH), Mechanical Engineering** \u2014 Hochschule Esslingen, 2015\n\n## Skills\n\nTest specification and execution \u00b7 measurement systems analysis \u00b7 Python for\ndata handling \u00b7 SPC \u00b7 8D and root-cause analysis \u00b7 supplier quality \u00b7 GD&T \u00b7\naudit preparation \u00b7 German (native) \u00b7 English (C1)\n\n## Certifications\n\n- ISTQB Certified Tester, Foundation Level\n- Internal auditor, ISO 9001\n",
+   "posting": {
+    "id": "backend",
+    "title": "Backend Engineer (Python)",
+    "company": "Orvella Health",
+    "location": "Hamburg",
+    "text": "Orvella Health is looking for a Backend Engineer to build APIs for our patient scheduling product. You will write Python services with FastAPI, design PostgreSQL schemas, write tests, and deploy with Docker. Must have: 3+ years of backend development in Python, SQL, automated testing. Nice to have: experience in healthcare or other regulated domains, cloud certifications."
+   }
+  }
+ },
+ {
+  "task": "question",
+  "item_id": "platform",
+  "label": "Senior Platform Engineer at Veltrano Systems",
+  "payload": {
+   "posting": {
+    "id": "platform",
+    "title": "Senior Platform Engineer",
+    "company": "Veltrano Systems",
+    "location": "Stuttgart",
+    "text": "Veltrano Systems builds fleet software for commercial vehicles. We are looking for a Senior Platform Engineer to own our Kubernetes platform and CI/CD. You will run GitLab CI pipelines, manage infrastructure as code with Terraform, operate Prometheus and Grafana monitoring, and lead incident response. Must have: 5+ years in platform or DevOps roles, Kubernetes in production, Terraform. Nice to have: AWS certifications, Go, experience mentoring engineers. German is a plus."
+   }
+  }
+ },
+ {
+  "task": "question",
+  "item_id": "security",
+  "label": "Automotive Cybersecurity Engineer at Kessbach Automotive",
+  "payload": {
+   "posting": {
+    "id": "security",
+    "title": "Automotive Cybersecurity Engineer",
+    "company": "Kessbach Automotive",
+    "location": "Munich",
+    "text": "Kessbach Automotive is hiring an Automotive Cybersecurity Engineer for our ECU programme. Responsibilities: threat analysis and risk assessment (TARA) under ISO/SAE 21434, penetration testing of ECUs over CAN and automotive Ethernet, security requirements for suppliers, and support for UNECE R155 audits. Must have: hands-on TARA experience, CAN tooling such as Vector CANoe, scripting in Python. Nice to have: CISSP or similar certification, experience with HSMs and secure boot."
+   }
+  }
+ },
+ {
+  "task": "question",
+  "item_id": "ml",
+  "label": "Machine Learning Engineer, LLM Applications at Lumenhaus AI",
+  "payload": {
+   "posting": {
+    "id": "ml",
+    "title": "Machine Learning Engineer, LLM Applications",
+    "company": "Lumenhaus AI",
+    "location": "Berlin (hybrid)",
+    "text": "Lumenhaus AI builds retrieval-augmented assistants for regulated industries. As an ML Engineer you will design RAG pipelines, evaluate retrieval quality, build tool-calling agents, and run models in production with monitoring and cost control. Must have: Python, experience shipping LLM applications, evaluation methodology. Nice to have: PyTorch, vector databases, published work, team leadership."
+   }
+  }
+ },
+ {
+  "task": "question",
+  "item_id": "backend",
+  "label": "Backend Engineer (Python) at Orvella Health",
+  "payload": {
+   "posting": {
+    "id": "backend",
+    "title": "Backend Engineer (Python)",
+    "company": "Orvella Health",
+    "location": "Hamburg",
+    "text": "Orvella Health is looking for a Backend Engineer to build APIs for our patient scheduling product. You will write Python services with FastAPI, design PostgreSQL schemas, write tests, and deploy with Docker. Must have: 3+ years of backend development in Python, SQL, automated testing. Nice to have: experience in healthcare or other regulated domains, cloud certifications."
+   }
+  }
+ }
+]

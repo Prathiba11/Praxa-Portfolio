@@ -1,0 +1,23 @@
+# Builds the PRAXA image on Google's machines and stores it in Artifact Registry.
+# Run by deploy/cloudrun.ps1, which passes _IMAGE:
+#
+#     gcloud builds submit --config deploy/cloudbuild.yaml --substitutions _IMAGE=<registry path>
+#
+# The two build arguments bake the retrieval models and the shared search index
+# into the image, so a fresh instance starts serving without downloading 600 MB
+# or embedding 37 documents. A larger build machine, because installing torch
+# and embedding the library on the default one takes most of an hour.
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --build-arg=PREFETCH_MODELS=true
+      - --build-arg=BAKE_INDEX=true
+      - --tag=${_IMAGE}
+      - .
+images:
+  - ${_IMAGE}
+options:
+  machineType: E2_HIGHCPU_8
+  logging: CLOUD_LOGGING_ONLY
+timeout: 3600s

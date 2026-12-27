@@ -1,0 +1,40 @@
+{
+  "_about": "Invented job postings for scripts/evaluate_critic.py. None of these companies exist. Each pairs with every sample CV in kb/resumes_sample/ to give the drafts the critics are measured on.",
+  "postings": [
+    {
+      "id": "platform",
+      "title": "Senior Platform Engineer",
+      "company": "Veltrano Systems",
+      "location": "Stuttgart",
+      "text": "Veltrano Systems builds fleet software for commercial vehicles. We are looking for a Senior Platform Engineer to own our Kubernetes platform and CI/CD. You will run GitLab CI pipelines, manage infrastructure as code with Terraform, operate Prometheus and Grafana monitoring, and lead incident response. Must have: 5+ years in platform or DevOps roles, Kubernetes in production, Terraform. Nice to have: AWS certifications, Go, experience mentoring engineers. German is a plus."
+    },
+    {
+      "id": "security",
+      "title": "Automotive Cybersecurity Engineer",
+      "company": "Kessbach Automotive",
+      "location": "Munich",
+      "text": "Kessbach Automotive is hiring an Automotive Cybersecurity Engineer for our ECU programme. Responsibilities: threat analysis and risk assessment (TARA) under ISO/SAE 21434, penetration testing of ECUs over CAN and automotive Ethernet, security requirements for suppliers, and support for UNECE R155 audits. Must have: hands-on TARA experience, CAN tooling such as Vector CANoe, scripting in Python. Nice to have: CISSP or similar certification, experience with HSMs and secure boot."
+    },
+    {
+      "id": "ml",
+      "title": "Machine Learning Engineer, LLM Applications",
+      "company": "Lumenhaus AI",
+      "location": "Berlin (hybrid)",
+      "text": "Lumenhaus AI builds retrieval-augmented assistants for regulated industries. As an ML Engineer you will design RAG pipelines, evaluate retrieval quality, build tool-calling agents, and run models in production with monitoring and cost control. Must have: Python, experience shipping LLM applications, evaluation methodology. Nice to have: PyTorch, vector databases, published work, team leadership."
+    },
+    {
+      "id": "backend",
+      "title": "Backend Engineer (Python)",
+      "company": "Orvella Health",
+      "location": "Hamburg",
+      "text": "Orvella Health is looking for a Backend Engineer to build APIs for our patient scheduling product. You will write Python services with FastAPI, design PostgreSQL schemas, write tests, and deploy with Docker. Must have: 3+ years of backend development in Python, SQL, automated testing. Nice to have: experience in healthcare or other regulated domains, cloud certifications."
+    },
+    {
+      "id": "sre",
+      "title": "Site Reliability Engineer",
+      "company": "Brandt & Feyl Logistics",
+      "location": "Remote (Germany)",
+      "text": "Brandt & Feyl Logistics needs a Site Reliability Engineer to keep our routing platform up. You will define SLOs, run on-call, automate toil, improve observability, and lead post-incident reviews. Must have: Linux, scripting, monitoring with Prometheus or similar, on-call experience. Nice to have: Kubernetes, Terraform, experience reducing cloud spend."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# Line endings, decided once for every machine.
+#
+# Without this file the result depended on each clone's `core.autocrlf`
+# setting. On Windows that produced hundreds of files showing as "modified"
+# when only their line endings differed - noise that hides real changes and
+# turns an innocent `git add .` into a commit that rewrites every line.
+#
+# `text=auto` lets git decide what is text; `eol=lf` stores and checks out text
+# with LF everywhere. Editors on Windows handle LF without complaint.
+* text=auto eol=lf
+
+# Binary formats, stated so git never tries to "fix" their bytes.
+*.docx binary
+*.pptx binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.gif  binary
+*.ico  binary
+*.woff binary
+*.woff2 binary
+*.pdf  binary
